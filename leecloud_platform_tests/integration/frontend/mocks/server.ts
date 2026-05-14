@@ -1,4 +1,4 @@
 import { setupServer } from 'msw/node';
-import { searchHandlers } from './handlers';
+import { createSearchHandlers } from './handlers';
 
-export const server = setupServer(...searchHandlers);
+export const server = setupServer(...createSearchHandlers());

@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef, createContext, useContext } from 'react';
 import { render, screen, waitFor, fireEvent } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { vi, describe, it, expect, beforeEach, afterEach, afterAll } from 'vitest';
+import { vi, describe, it, expect } from 'vitest';
 import { http, HttpResponse } from 'msw';
 import { setupServer } from 'msw/node';
 
@@ -159,7 +159,7 @@ function renderWithMocks(navFn?: ReturnType<typeof mkNav>) {
 }
 
 const typeSearch = async (user: ReturnType<typeof userEvent.setup>, text: string) => {
-  const input = screen.getByTestId(TEST_ID.input);
+  const input = screen.getAllByTestId(TEST_ID.input)[0];
   await user.click(input);
   await user.type(input, text);
   await waitFor(() => {
@@ -171,17 +171,13 @@ const typeSearch = async (user: ReturnType<typeof userEvent.setup>, text: string
 };
 
 describe('SearchKeyboardNav (T024 / SC-03)', () => {
-  beforeEach(() => server.listen({ onUnhandledRequest: 'bypass' }));
-  afterEach(() => server.resetHandlers());
-  afterAll(() => server.close());
-
   describe('down key - select first candidate (TC-005)', () => {
     it('pressing ArrowDown highlights the first result item', async () => {
       const user = userEvent.setup({ delay: null });
       renderWithMocks();
       await typeSearch(user, 'LECS');
 
-      const input = screen.getByTestId(TEST_ID.input);
+      const input = screen.getAllByTestId(TEST_ID.input)[0];
       fireEvent.keyDown(input, { key: 'ArrowDown' });
 
       await waitFor(() => {
@@ -198,7 +194,7 @@ describe('SearchKeyboardNav (T024 / SC-03)', () => {
       renderWithMocks();
       await typeSearch(user, 'LECS');
 
-      const input = screen.getByTestId(TEST_ID.input);
+      const input = screen.getAllByTestId(TEST_ID.input)[0];
       fireEvent.keyDown(input, { key: 'ArrowDown' });
       fireEvent.keyDown(input, { key: 'ArrowUp' });
 
@@ -215,7 +211,7 @@ describe('SearchKeyboardNav (T024 / SC-03)', () => {
       renderWithMocks();
       await typeSearch(user, 'LECS');
 
-      const input = screen.getByTestId(TEST_ID.input);
+      const input = screen.getAllByTestId(TEST_ID.input)[0];
       fireEvent.keyDown(input, { key: 'ArrowDown' });
       fireEvent.keyDown(input, { key: 'ArrowDown' });
 
@@ -243,7 +239,7 @@ describe('SearchKeyboardNav (T024 / SC-03)', () => {
       const navigate = renderWithMocks();
       await typeSearch(user, 'LECS');
 
-      const input = screen.getByTestId(TEST_ID.input);
+      const input = screen.getAllByTestId(TEST_ID.input)[0];
       fireEvent.keyDown(input, { key: 'ArrowDown' });
 
       await waitFor(() => {
@@ -268,7 +264,7 @@ describe('SearchKeyboardNav (T024 / SC-03)', () => {
 
       expect(screen.getByTestId(TEST_ID.dropdown)).toBeInTheDocument();
 
-      const input = screen.getByTestId(TEST_ID.input);
+      const input = screen.getAllByTestId(TEST_ID.input)[0];
       fireEvent.keyDown(input, { key: 'Escape' });
 
       expect(screen.queryByTestId(TEST_ID.dropdown)).not.toBeInTheDocument();

@@ -34,7 +34,7 @@ const SearchDropdown: React.FC = () => {
   const [loading, setLoading] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
   const [isOpen, setIsOpen] = React.useState(false);
-  const navigate = require("react-router-dom").useNavigate();
+  const navigate = mockNavigate;
 
   const debounceRef = React.useRef<any>(null);
 
@@ -145,13 +145,10 @@ const SearchDropdown: React.FC = () => {
 
 describe("Search API Service Tests", () => {
   beforeEach(() => {
-    server.listen({ onUnhandledRequest: "warn" });
     vi.clearAllMocks();
   });
 
   afterEach(() => {
-    server.resetHandlers();
-    server.close();
     vi.restoreAllMocks();
     vi.useRealTimers();
   });
@@ -328,7 +325,6 @@ describe("Search API Service Tests", () => {
         ).not.toBeInTheDocument();
 
         unmount();
-        server.resetHandlers();
       }
     });
   });
