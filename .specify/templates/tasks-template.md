@@ -89,7 +89,6 @@ description: "测试任务清单模板"
 - [ ] T015 [P] [EVT-SC-01] 执行 `test_sc01_exception.py` 并记录结果
 - [ ] T016 [P] [EVT-SC-02] 执行 `test_sc02_main.py` 并记录结果
 - [ ] T017 [P] [EVT-SC-02] 执行 `test_sc02_concurrent.py` 并记录结果
-- [ ] T018 [P] [EVT-SC-01] 执行回归验证，输出测试总结报告在 `tests/reports/summary.md`
 
 **检查点**：所有测试用例执行完成
 
@@ -108,7 +107,7 @@ Task: "Execute tests/integration/test_sc01_exception.py"
 Task: "Execute tests/integration/test_sc02_main.py"
 Task: "Execute tests/integration/test_sc02_concurrent.py"
 
-# 每个用例独立执行，结果汇总至 reports/summary.md
+# 每个用例独立执行
 ```
 
 ---
