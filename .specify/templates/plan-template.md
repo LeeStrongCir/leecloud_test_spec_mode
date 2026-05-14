@@ -97,6 +97,58 @@
 - 端到端测试 仅覆盖「用户操作 → 系统响应」的完整路径
 - 每条 端到端测试 用例必须对应 spec.md 中的一个P1级别用户故事或关键验收场景
 
+## 场景测试策略
+
+<!--
+  需执行操作：将下表的占位内容替换为本功能各场景的具体测试策略。
+  此表是 /speckit-test.tasks 自动生成带类型标签任务的唯一数据源。
+  DO NOT 删除此表，必须填充真实场景。
+-->
+
+### 场景策略矩阵
+
+| 场景 ID | 规格来源 | 测试类型 | 前置方式 | 步骤方式 | Mock 策略 | 自动化框架 | 测试文件路径 | 优先级 |
+|---------|----------|----------|----------|----------|-----------|------------|--------------|--------|
+| SC-01 | spec.md §TC-001 | hybrid | api | ui | none | playwright+requests | tests/e2e/test_sc01_main.py | P0 |
+| SC-02 | spec.md §TC-002 | api | api | api | unittest.mock | pytest+httpx | tests/integration/test_sc02_api.py | P1 |
+
+### 场景策略标签说明
+
+| 标签 | 可选值 | 含义 |
+|------|--------|------|
+| **测试类型** | `api` / `ui` / `hybrid` / `cli` | 测试的本质类型 |
+| **前置方式** | `api` / `ui` / `fixture` / `manual` | 测试数据/预置条件构造方式 |
+| **步骤方式** | `api` / `ui` / `mixed` | 测试步骤执行方式 |
+| **Mock 策略** | `none` / `external-api` / `ui-backend` / `unittest.mock` / `playwright-route` | 需要 Mock 的依赖类型 |
+| **自动化框架** | `pytest+httpx` / `pytest+requests` / `playwright` / `playwright+requests` / `playwright+httpx` | 自动化脚本使用的框架组合 |
+
+### 各场景详细说明
+
+<!--
+  需执行操作：为策略矩阵中的每个场景展开详细说明。
+  /speckit-test.implement 执行阶段 2（自动化代码编写）时将参照此说明。
+-->
+
+#### SC-01: [场景简述]（`hybrid`）
+
+- **前置数据**：[如何通过 API/fixture 准备测试数据]
+- **测试步骤**：[Playwright/UI 具体操作流程]
+- **Mock 策略**：[需要 mock 的接口及 mock 方式，如无需 mock 则写"无需 mock"]
+- **验证点**：
+  1. [验证点 1]
+  2. [验证点 2]
+
+#### SC-02: [场景简述]（`api`）
+
+- **前置数据**：[如何通过 API 准备测试数据]
+- **测试步骤**：[API 请求发送及响应验证流程]
+- **Mock 策略**：[需要 mock 的外部依赖]
+- **验证点**：
+  1. [验证点 1]
+  2. [验证点 2]
+
+---
+
 ## 测试基础设施
 
 ### Fixture 设计

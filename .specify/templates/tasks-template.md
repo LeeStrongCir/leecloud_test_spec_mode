@@ -9,7 +9,7 @@ description: "测试任务清单模板"
 
 **测试**：以下示例包含测试任务。
 
-**组织**：测试分为四个阶段：阶段1：测试用例编写 → 阶段2：测试自动化代码编写 → 阶段3：测试执行。阶段间**严格串行**，但阶段1、2、3**内部任务可并行** `[P]`。
+**组织**：测试分为三个阶段：阶段1：测试用例编写 → 阶段2：测试自动化代码编写 → 阶段3：测试执行。阶段间**严格串行**，但阶段1、2、3**内部任务可并行** `[P]`。
 
 ## 格式: `[ID] [P?] [LABEL] Description`
 
@@ -21,39 +21,29 @@ description: "测试任务清单模板"
 - 描述中必须包含准确的文件路径
 
 <!-- 
-  ============================================================================
-  IMPORTANT: 以下任务仅为 示例，仅用于说明格式。
-  
-  /speckit-test.tasks 命令 MUST 将其替换为基于以下内容的实际任务：
-  - 测试场景，来自 spec.md（及其优先级 P0, P1, P2…）
-  - 测试策略与需求，来自 plan.md
-  - 技术决策，来自 research.md
-  
-  任务 MUST 按四阶段生命周期组织：
-  - 阶段1：测试用例编写、阶段2：测试自动化代码编写、阶段3：测试执行 — 内部任务可并行 [P]
-  - 阶段间严格串行依赖：阶段1 → 阶段2 → 阶段3
-  
-  在生成的 tasks.md 中，DO NOT 保留这些示例任务。
-  ============================================================================
+  IMPORTANT: 以下为占位示例。/speckit-test.tasks 命令 **必须** 将其替换为实际任务，
+  阶段 1 和阶段 2 的每条任务 **必须** 携带类型标签：
+  阶段 1: `[CASE-SC-XX] [TYPE:{type}] [SETUP:{setup}] [STEP:{step}] [MOCK:{mock}]`
+  阶段 2: `[AUTO-SC-XX] [TYPE:{type}] [FRAMEWORK:{framework}] [MOCK:{mock}]`
+  阶段 3: `[EVT-SC-XX]`（无类型标签）
+  标签值 **必须** 从 plan.md 场景策略矩阵读取。
+  在生成的 tasks.md 中，**严禁** 保留这些示例任务。
 -->
 
 ## 阶段 1: 测试用例编写（内部可并行 `[P]`）
 
 **说明**：不同场景的测试用例编写可并行执行，但需等待本阶段全部完成后，阶段2才能开始
 
-### 阶段 1.1: SC-01 用例编写
+### 阶段 1.x: SC-XX 用例编写
 
-**目标**：[简述该场景的测试目的，如"验证单台 LECS 实例规格变更的功能正确性"]
+**目标**：[从 spec.md 提取该场景的测试目的]
+**类型**：`{type}` | **前置**：`{setup}` | **步骤**：`{step}` | **Mock**：`{mock}`
 
-- [ ] T006 [P] [CASE-SC-01] 编写 SC-01 手工测试步骤在 `docs/test-scenarios/sc-01.md`
-- [ ] T007 [P] [CASE-SC-01] 定义 SC-01 预期输出和验证点在 `docs/test-scenarios/sc-01.md`
-
-### 阶段 1.2: SC-02 用例编写
-
-**目标**：[简述该场景的测试目的，如"验证批量 LECS 实例规格变更的并发处理"]
-
-- [ ] T008 [P] [CASE-SC-02] 编写 SC-02 手工测试步骤在 `docs/test-scenarios/sc-02.md`
-- [ ] T009 [P] [CASE-SC-02] 定义 SC-02 预期输出和验证点在 `docs/test-scenarios/sc-02.md`
+- [ ] TXXX [P] [CASE-SC-XX] [TYPE:{type}] [SETUP:{setup}] [STEP:{step}] [MOCK:{mock}]
+       编写 SC-XX 手工测试步骤在 `tests/cases/[###-feature]/sc-xx-{name}.md`，包含：
+       1) {setup} 预置数据步骤
+       2) {step} 操作步骤
+       3) 预期结果和验证点
 
 **检查点**：所有测试用例编写完成——阶段 2 测试自动化代码编写可以开始
 
@@ -63,15 +53,18 @@ description: "测试任务清单模板"
 
 **说明**：不同场景的自动化代码编写可并行执行，但需等待阶段1全部完成后才能开始，且本阶段全部完成后阶段3才能开始
 
-### 阶段 2.1: SC-01 自动化代码
+### 阶段 2.x: SC-XX 自动化代码
 
-- [ ] T010 [P] [AUTO-SC-01] 编写主流程自动化测试在 `tests/integration/test_sc01_main.py`
-- [ ] T011 [P] [AUTO-SC-01] 编写异常分支自动化测试在 `tests/integration/test_sc01_exception.py`
+**前置用例**：`tests/cases/[###-feature]/sc-xx-{name}.md`
+**实现方式**：{实现方式简述，如"API 造数据 + Playwright UI 验证"}
+**框架**：`{framework}` | **Mock**：`{mock}`
 
-### 阶段 2.2: SC-02 自动化代码
-
-- [ ] T012 [P] [AUTO-SC-02] 编写主流程自动化测试在 `tests/integration/test_sc02_main.py`
-- [ ] T013 [P] [AUTO-SC-02] 编写并发测试在 `tests/integration/test_sc02_concurrent.py`
+- [ ] TXXX [P] [AUTO-SC-XX] [TYPE:{type}] [FRAMEWORK:{framework}] [MOCK:{mock}]
+       编写 SC-XX 自动化测试在 `{test_file_path}`：
+       1) 使用 {framework 第一部分} 通过 {setup} 方式构造前置数据
+       2) 使用 {framework 第二部分} 执行 {step} 测试步骤
+       3) Mock 策略：{mock 具体实现方式}
+       4) 参照 `tests/cases/[###-feature]/sc-xx-{name}.md` 中的测试步骤和预期结果
 
 **检查点**：所有自动化代码编写完成——阶段 3 测试执行可以开始
 
@@ -81,14 +74,12 @@ description: "测试任务清单模板"
 
 **目的**：执行全部自动化测试用例，收集结果，验证功能是否符合规格
 
-**说明**：本阶段所有任务均可并行执行，但需等待阶段1、2、3全部完成后才能开始
+**说明**：本阶段所有任务均可并行执行，但需等待阶段1、阶段2全部完成后才能开始
 
 **⚠️ 所有任务均标记 `[P]`，可同时执行**
 
-- [ ] T014 [P] [EVT-SC-01] 执行 `test_sc01_main.py` 并记录结果
-- [ ] T015 [P] [EVT-SC-01] 执行 `test_sc01_exception.py` 并记录结果
-- [ ] T016 [P] [EVT-SC-02] 执行 `test_sc02_main.py` 并记录结果
-- [ ] T017 [P] [EVT-SC-02] 执行 `test_sc02_concurrent.py` 并记录结果
+- [ ] TXXX [P] [EVT-SC-XX] 执行 `{test_file_path}` 并记录结果
+- [ ] TXXX [P] [EVT-SC-XX] 执行 `{test_file_path}` 并记录结果
 
 **检查点**：所有测试用例执行完成
 
@@ -102,10 +93,8 @@ description: "测试任务清单模板"
 
 ```bash
 # 同时启动所有自动化测试用例:
-Task: "Execute tests/integration/test_sc01_main.py"
-Task: "Execute tests/integration/test_sc01_exception.py"
-Task: "Execute tests/integration/test_sc02_main.py"
-Task: "Execute tests/integration/test_sc02_concurrent.py"
+Task: "Execute tests/e2e/test_sc01_main.py"
+Task: "Execute tests/integration/test_sc02_api.py"
 
 # 每个用例独立执行
 ```
@@ -118,9 +107,9 @@ Task: "Execute tests/integration/test_sc02_concurrent.py"
 
 1. 完成 阶段 1: P0 场景的测试用例编写（内部可并行）
 2. 完成 阶段 2: P0 场景的自动化代码编写（内部可并行）
-4. 执行 阶段 3: P0 场景的测试执行（内部可并行）
-5. **停止并验证**：独立验证 P0 场景结果
-6. 若通过，输出阶段性报告
+3. 执行 阶段 3: P0 场景的测试执行（内部可并行）
+4. **停止并验证**：独立验证 P0 场景结果
+5. 若通过，输出阶段性报告
 
 ### 增量覆盖
 
@@ -142,9 +131,8 @@ Task: "Execute tests/integration/test_sc02_concurrent.py"
 ## 备注
 
 - `[P]` 任务 = 不同文件、无依赖关系，阶段内部可并行执行
-- 阶段标签（`[ENV]`, `[CASE-SC-*]`, `[AUTO-SC-*]`, `[EVT-SC-*]`）将任务映射至具体阶段和测试场景以实现可追溯性
 - **阶段间严格串行**：阶段1：测试用例编写 → 阶段2：测试自动化代码编写 → 阶段3：测试执行
-- **阶段内可并行**：阶段1：测试用例编写、阶段2：测试自动化代码编写、阶段3：测试执行 — 内部标记 `[P]` 的任务可同时执行
+- **阶段内可并行**：阶段1、2、3 内部标记 `[P]` 的任务可同时执行
 - 执行前确认前置条件与测试数据就绪
 - 每个任务或逻辑组执行后记录结果
 - 避免：模糊任务、文件冲突、破坏执行顺序的跨阶段依赖
